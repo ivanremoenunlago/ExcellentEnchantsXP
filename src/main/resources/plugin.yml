@@ -1,0 +1,7 @@
+name: ExcellentEnchantsXP
+main: eexp.ivanremoenunlago.ExcellentEnchantsXP
+version: 1.0
+api-version: 1.21
+author: ivanremoenunlago
+depend:
+  - ExcellentEnchants
