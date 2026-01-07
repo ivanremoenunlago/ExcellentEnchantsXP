@@ -1,0 +1,36 @@
+enchants:
+  TUNNEL:
+    per_level: true
+    cost: 10
+
+  VEINMINER:
+    per_level: true
+    cost: 15
+
+  BLAST_MINING:
+    per_level: false
+    cost: 20
+
+  TREEFELLER:
+    per_level: true
+    cost: 5
+
+  SMELTER:
+    per_level: false
+    cost: 10
+
+  TELEKINESIS:
+    per_level: false
+    cost: 5
+
+  LUCKY_MINER:
+    per_level: true
+    cost: 3
+
+  SILK_SPAWNER:
+    per_level: false
+    cost: 50
+
+  GLASS_BREAKER:
+    per_level: false
+    cost: 0   # desactivado
