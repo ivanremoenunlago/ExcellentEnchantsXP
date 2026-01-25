@@ -27,6 +27,9 @@ public class ShiftRightClickChargeListener implements Listener {
         ItemStack item = player.getInventory().getItemInMainHand();
         if (item == null || item.getType().isAir()) return;
 
+        // Si el ítem no tiene ningún encantamiento vanilla → no hacer nada
+        if (item.getEnchantments().isEmpty()) return;
+
         // Lista de encantamientos que se pueden recargar
         List<CustomEnchantment> chargeable = new ArrayList<>();
 
@@ -47,10 +50,8 @@ public class ShiftRightClickChargeListener implements Listener {
             }
         }
 
-        if (chargeable.isEmpty()) {
-            player.sendMessage(MessageUtils.get("messages.no_charges_to_fill"));
-            return;
-        }
+        // Si no hay encantamientos recargables → no hacer nada
+        if (chargeable.isEmpty()) return;
 
         int playerXp = XPUtils.getPlayerTotalXP(player);
         int xpPerCharge = ChargeConfig.getXpPerCharge();

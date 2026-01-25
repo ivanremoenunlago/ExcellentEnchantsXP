@@ -1,8 +1,4 @@
 messages:
-  no_charges_to_fill: "&eNo hay encantamientos que necesiten cargas."
   not_enough_xp_charge_any: "&cNo tienes suficiente XP para añadir ni una sola carga."
   all_charges_filled: "&aHas llenado todas las cargas de todos los encantamientos."
   charges_distributed: "&aHas distribuido &e%amount% &acargas entre los encantamientos."
-  charges_full: "&e%enchant% &7ya está completamente cargado."
-  not_enough_xp_charge: "&cNo tienes suficiente XP (&e%xp%&c) para recargar &e%enchant%&c."
-  charge_added: "&aHas añadido una carga a &e%enchant% &7(&a%current%&7/&e%max%&7)."
