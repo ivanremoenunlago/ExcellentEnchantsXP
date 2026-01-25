@@ -1,36 +1,7 @@
-enchants:
-  TUNNEL:
-    per_level: true
-    cost: 10
+# ============================================================
+#   ExcellentEnchantsXP – Configuración principal
+#   Sistema de recarga de cargas mediante XP
+# ============================================================
 
-  VEINMINER:
-    per_level: true
-    cost: 15
-
-  BLAST_MINING:
-    per_level: false
-    cost: 20
-
-  TREEFELLER:
-    per_level: true
-    cost: 5
-
-  SMELTER:
-    per_level: false
-    cost: 10
-
-  TELEKINESIS:
-    per_level: false
-    cost: 5
-
-  LUCKY_MINER:
-    per_level: true
-    cost: 3
-
-  SILK_SPAWNER:
-    per_level: false
-    cost: 50
-
-  GLASS_BREAKER:
-    per_level: false
-    cost: 0   # desactivado
+# Cuánta XP cuesta añadir 1 carga a cualquier encantamiento.
+xp_per_charge: 10

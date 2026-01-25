@@ -10,6 +10,7 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.enchantments.Enchantment;
+import org.bukkit.block.Block;
 
 import su.nightexpress.excellentenchants.api.EnchantRegistry;
 import su.nightexpress.excellentenchants.api.enchantment.CustomEnchantment;
@@ -31,11 +32,12 @@ public class BlockBreakEnchantListener implements Listener {
             "GLASS_BREAKER"
     );
 
-    @EventHandler(priority = EventPriority.LOWEST, ignoreCancelled = true)
+    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
     public void onBlockBreak(BlockBreakEvent event) {
 
         Player player = event.getPlayer();
         ItemStack item = player.getInventory().getItemInMainHand();
+        Block block = event.getBlock();
 
         for (String enchantId : MINING_ENCHANTS) {
 
@@ -56,11 +58,16 @@ public class BlockBreakEnchantListener implements Listener {
 
             int totalXp = XPUtils.getPlayerTotalXP(player);
 
-            // Si no tiene XP suficiente → cancelar
+            // Si no tiene XP suficiente → NO permitir el encantamiento
             if (totalXp < cost) {
+
+                // Cancelamos el evento original
                 event.setCancelled(true);
 
-                // Mostrar mensaje en la Action Bar (encima de la vida y comida)
+                // Rompemos el bloque manualmente SIN encantamiento
+                block.breakNaturally(item);
+
+                // Mensaje ActionBar
                 player.spigot().sendMessage(
                         net.md_5.bungee.api.ChatMessageType.ACTION_BAR,
                         new net.md_5.bungee.api.chat.TextComponent(
@@ -69,14 +76,14 @@ public class BlockBreakEnchantListener implements Listener {
                         )
                 );
 
-                // player.sendMessage(
-                //         MessageUtils.get("messages.not_enough_xp")
-                //                 .replace("%enchant%", enchant.getDisplayName())
-                // );
+                // Mensaje chat
+                player.sendMessage(
+                        MessageUtils.get("messages.not_enough_xp")
+                                .replace("%enchant%", enchant.getDisplayName())
+                );
 
-                return;
+                return; // No seguimos procesando más encantamientos
             }
-
 
             // Cobrar XP (sin mensaje)
             XPUtils.removeXp(player, cost);

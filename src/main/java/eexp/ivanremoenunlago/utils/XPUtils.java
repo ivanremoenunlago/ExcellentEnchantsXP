@@ -4,9 +4,7 @@ import org.bukkit.entity.Player;
 
 public class XPUtils {
 
-    // -----------------------------
     // Obtener XP total del jugador
-    // -----------------------------
     public static int getPlayerTotalXP(Player player) {
         int level = player.getLevel();
         float progress = player.getExp();
@@ -17,9 +15,7 @@ public class XPUtils {
         return xpForLevels + xpForProgress;
     }
 
-    // -----------------------------
     // Quitar XP de forma precisa
-    // -----------------------------
     public static void removeXp(Player player, int amount) {
         int before = getPlayerTotalXP(player);
         int total = before - amount;
@@ -33,9 +29,7 @@ public class XPUtils {
         player.giveExp(total);
     }
 
-    // -----------------------------
     // Fórmulas oficiales de Minecraft
-    // -----------------------------
     private static int getXpForLevel(int level) {
         if (level <= 16) return level * level + 6 * level;
         if (level <= 31) return (int) (2.5 * level * level - 40.5 * level + 360);

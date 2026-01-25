@@ -12,6 +12,7 @@ public class MessageUtils {
     }
 
     public static String get(String path) {
+        if (lang == null) return path;
         return ChatColor.translateAlternateColorCodes('&',
                 lang.getString(path, path)
         );
